@@ -1,6 +1,6 @@
 import { logMessageEndChar, packetHeader, passwordFlag } from "./constants.ts";
+import { equals, indexOfNeedle } from "./deps.ts";
 import type { ParsedLogMessage } from "./types.ts";
-import { equals, indexOfNeedle } from "@std/bytes";
 
 const DECODER = new TextDecoder();
 
