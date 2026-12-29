@@ -1,7 +1,10 @@
 {
   "name": "@c43721/srcds-log-receiver",
   "version": "2.0.0",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./utils": "./src/utils.ts"
+  },
   "lock": false,
   "publish": {
     "include": [

@@ -13,7 +13,7 @@ You can always list existing addresses using `logaddress_list`.
 Install using JSR:
 
 ```bash
-npx jsr add @c4321/srcds-log-receiver
+npx jsr add @c43721/srcds-log-receiver
 ```
 
 See <https://jsr.io/@c43721/srcds-log-receiver> for more details.
@@ -39,6 +39,23 @@ await for (const message of reciever) {
 }
 
 ```
+
+### Log addresses
+
+Import the optional helpers from `/utils` to manage receivers separately from the UDP listener. Pass an authenticated [RCON client](https://github.com/rcontf/rcon) with an `execute(command: string): Promise<string>` method.
+
+```ts
+import { addLogAddress, listLogAddresses, parseLogAddresses } from "@c43721/srcds-log-receiver/utils";
+
+await addLogAddress(rcon, { address: "logs.example.org", port: 9871 });
+const receivers = await listLogAddresses(rcon);
+
+// If you already have the console output, parse it without an RCON connection.
+const addresses = parseLogAddresses("logaddress_list: 1 entry\n192.0.2.1:9871\n");
+// [{ address: "192.0.2.1", port: 9871 }]
+```
+
+`listLogAddresses` and `parseLogAddresses` preserve server order, skip malformed lines and return hostnames without resolving them. `addLogAddress` accepts an IPv4 address or hostname and a UDP port from 1 to 65535. It returns the server's reply.
 
 ### Security
 
